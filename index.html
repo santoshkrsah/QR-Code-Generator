@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QR Code Generator</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="../theme.js"></script>
 <style>
   :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --soft:#eef2ff; --err:#dc2626; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --soft:#23264a; }
-  }
+  :root[data-theme="dark"] { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --soft:#23264a; }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
@@ -55,7 +54,7 @@
 </style>
 </head>
 <body>
-<header><a href="../">← All tools</a><img src="favicon.svg" alt="" width="22" height="22">QR Code Generator</header>
+<header><span data-theme-slot style="float:right"></span><a href="../">← All tools</a><img src="favicon.svg" alt="" width="22" height="22">QR Code Generator</header>
 <main>
   <div class="steps">
     <section class="card">
