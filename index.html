@@ -39,6 +39,7 @@
   .picker button { width:68px; height:76px; padding:5px; grid-template:100% / 100%; display:grid; place-items:center; background:#fff; }
   .picker button[aria-pressed="true"] { background:#fff; border:2px solid var(--brand); }
   .picker svg { width:100%; height:100%; min-height:0; }
+  #frames { max-height:240px; overflow-y:auto; }
   #preview { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:8px; color:var(--muted); text-align:center; padding:6px; width:100%; max-width:340px; justify-self:center; min-width:0; min-height:0; overflow:hidden; }
   #preview svg { width:100%; height:100%; }
   #msg { font-size:13px; color:var(--err); }
@@ -299,6 +300,68 @@ const ART = {
       `<path d="M13 8V3.500h4.500a3 3 0 0 1 6 0H28V8Z" fill="${bg}" stroke="${c}" stroke-width="1"/>`,
     text: [20.5, 49.5, 34, 5.5, on],
   }),
+  tap: (c, bg) => ({
+    w: 41, h: 53, x: 4, y: 2,
+    art: `<path d="M1 10V3a2 2 0 0 1 2-2h7M31 1h7a2 2 0 0 1 2 2v7M40 27v7a2 2 0 0 1-2 2h-7M10 36H3a2 2 0 0 1-2-2v-7" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>` +
+      `<g fill="${c}"><rect x="7" y="37.5" width="4.4" height="11" rx="2.2"/><rect x="7" y="43" width="13" height="9.500" rx="3.500"/>` +
+      `<rect x="11.800" y="41" width="3.800" height="6" rx="1.900" stroke="${bg}" stroke-width=".5"/><rect x="15.800" y="42" width="3.800" height="6" rx="1.900" stroke="${bg}" stroke-width=".5"/></g>`,
+    text: [30, 46.5, 19, 6, c],
+  }),
+  notepad: (c, bg, on) => {
+    const rings = [8, 14.5, 21, 27.5].map(x => `<rect x="${x}" y=".4" width="2.600" height="7.600" rx="1.300" fill="${c}" stroke="${bg}" stroke-width=".7"/>`).join('');
+    return {
+      w: 41, h: 58, x: 4, y: 8.5,
+      art: `<rect y="4" width="41" height="54" rx="3" fill="${c}"/><rect x="2" y="7" width="37" height="36.500" rx="1" fill="${bg}"/>`,
+      front: rings,
+      text: [20.5, 51, 34, 5.5, on],
+    };
+  },
+  arrow: c => ({
+    w: 39, h: 51, x: 3, y: 1,
+    art: `<path d="M9 46.500C2.500 45 2 39 7.500 35.800M3.800 36l4-.6-.8 4" fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+    text: [23.5, 44, 27, 7.5, c, 'script'],
+  }),
+  script: (c, bg) => ({
+    w: 37, h: 47, x: 2, y: 1,
+    art: `<rect x=".3" y=".3" width="36.400" height="46.400" rx="3" fill="${bg}" stroke="${c}" stroke-width=".6"/>`,
+    text: [18.5, 40.5, 31, 8, c, 'script'],
+  }),
+  receipt: (c, bg) => ({
+    w: 39, h: 56, x: 3, y: 2.5,
+    art: `<path d="M1 3a2 2 0 0 1 2-2h33a2 2 0 0 1 2 2v49${'l-2.313 3-2.312-3'.repeat(8)}Z" fill="${bg}" stroke="${c}" stroke-width="1.4" stroke-linejoin="round"/>` +
+      `<path d="M6 39h27" stroke="${c}" stroke-width=".5" stroke-dasharray="1.500 1"/>`,
+    text: [19.5, 45.5, 31, 5.5, c],
+  }),
+  bow: (c, bg, on) => ({
+    w: 43, h: 61, x: 5, y: 14.5,
+    art: `<rect x="3" y="8" width="37" height="53" rx="2.500" fill="${c}"/>` +
+      `<path d="M.5 5H14v7H.5L3 8.500ZM42.500 5H29v7h13.500L40 8.500Z" fill="${c}" opacity=".65"/>` +
+      `<g fill="${c}" stroke="${bg}" stroke-width=".6"><path d="M21.500 8.500C15-1.500 7.500.500 9.500 6.500 8 13 15 14 21.500 8.500ZM21.500 8.500C28-1.500 35.500.500 33.500 6.500 35 13 28 14 21.500 8.500Z"/>` +
+      `<rect x="18.500" y="5" width="6" height="7" rx="2"/></g>`,
+    text: [21.5, 54.5, 32, 5.5, on],
+  }),
+  juice: (c, bg, on) => ({
+    w: 43, h: 62, x: 5, y: 13.5,
+    art: `<path d="M27 11V6l7-5" fill="none" stroke="${c}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="M.8 8H42.200L38 59a3 3 0 0 1-3 2.800H8A3 3 0 0 1 5 59Z" fill="${c}"/>` +
+      `<path d="M3 11q5-2 10 0t10 0 10 0 7 0" fill="none" stroke="${bg}" stroke-width="1"/>`,
+    text: [21.5, 54, 29, 5.5, on],
+  }),
+  badge: (c, bg, on) => ({
+    w: 47, h: 52, x: 7, y: 2,
+    art: `<rect x="5.500" y=".7" width="36" height="36.500" rx="2" fill="${bg}" stroke="${c}" stroke-width="1.4"/>` +
+      `<path d="M0 37h12v13H0l4-6.500ZM47 37H35v13h12l-4-6.500Z" fill="${c}" opacity=".65"/>` +
+      `<rect x="6" y="37" width="35" height="12" rx="2.500" fill="${c}"/>`,
+    text: [23.5, 43, 31, 6, on],
+  }),
+  letter: (c, bg) => ({
+    w: 45, h: 58, x: 6, y: 3,
+    art: `<path d="M1 25L22.500 9 44 25" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<rect x="5.300" y="1" width="34.400" height="38" rx="1.500" fill="${bg}" stroke="${c}" stroke-width="1.2"/>`,
+    front: `<path d="M1 25L5.500 28.500V37h34v-8.500L44 25v28a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z" fill="${bg}" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<path d="M2 55L22.500 39.500 43 55" fill="none" stroke="${c}" stroke-width="1.2"/>`,
+    text: [22.5, 50.5, 24, 5, c],
+  }),
 };
 
 // Builds the whole picture as SVG; the preview, PNG and SVG download all use it.
@@ -320,10 +383,14 @@ function build(qr, o) {
       `<image x="${hole.at}" y="${hole.at}" width="${hole.size}" height="${hole.size}" href="${o.logo}" preserveAspectRatio="xMidYMid meet"/>`;
 
   const onFrame = contrast('#000000', o.frameColor) > 7 ? '#111111' : '#ffffff';
-  const label = (x, y, width, size, color) => {
+  const label = (x, y, width, size, color, font) => {
     if (!o.caption) return '';
     const fit = Math.min(size, width / (o.caption.length * 0.68)); // keep long text inside the frame
-    return `<text x="${x}" y="${y}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="700" font-size="${fit}" text-anchor="middle" dominant-baseline="central" fill="${color}">${escapeXml(o.caption)}</text>`;
+    const script = font === 'script';
+    // Handwriting looks wrong in all capitals.
+    const words = script && o.caption === o.caption.toUpperCase() ? o.caption.charAt(0) + o.caption.slice(1).toLowerCase() : o.caption;
+    const family = script ? "Segoe Script,Brush Script MT,Dancing Script,cursive" : "system-ui,Segoe UI,Arial,sans-serif";
+    return `<text x="${x}" y="${y}" font-family="${family}" font-weight="700" font-size="${fit}" text-anchor="middle" dominant-baseline="central" fill="${color}">${escapeXml(words)}</text>`;
   };
 
   const p = 1.2 * u, band = 6.5 * u;
@@ -355,9 +422,9 @@ function build(qr, o) {
     const a = ART[o.frame](o.frameColor, o.bg, onFrame);
     const scaled = part => part ? `<g transform="scale(${u})">${part}</g>` : '';
     w = a.w * u; h = a.h * u; x = a.x * u; y = a.y * u;
-    const [tx, ty, width, size, colour] = a.text;
+    const [tx, ty, width, size, colour, font] = a.text;
     under = scaled(a.art);
-    over = scaled(a.front) + label(tx * u, ty * u, width * u, size * u, colour);
+    over = scaled(a.front) + label(tx * u, ty * u, width * u, size * u, colour, font);
   }
 
   const gradient = o.gradient
@@ -441,7 +508,8 @@ function fillPickers() {
   const base = { frame: 'none', dots: 'square', eyes: 'square', fg: '#222222', eyeColor: '#222222', bg: '#ffffff', frameColor: '#4f46e5', caption: 'SCAN', logo: '' };
   const lists = {
     frames: [['none', 'No frame'], ['bottom', 'Text below'], ['top', 'Text above'], ['border', 'Border'], ['bubble', 'Bubble'], ['ribbon', 'Ribbon'],
-      ['envelope', 'Envelope'], ['cup', 'Tea cup'], ['mug', 'Mug'], ['scooter', 'Delivery scooter'], ['bag', 'Shopping bag'], ['gift', 'Gift box'], ['phone', 'Phone'], ['clipboard', 'Clipboard']],
+      ['envelope', 'Envelope'], ['cup', 'Tea cup'], ['mug', 'Mug'], ['scooter', 'Delivery scooter'], ['bag', 'Shopping bag'], ['gift', 'Gift box'], ['phone', 'Phone'], ['clipboard', 'Clipboard'],
+      ['tap', 'Tap here'], ['notepad', 'Notepad'], ['arrow', 'Arrow'], ['script', 'Handwriting'], ['receipt', 'Receipt'], ['bow', 'Bow'], ['juice', 'Juice glass'], ['badge', 'Ribbon badge'], ['letter', 'Letter']],
     dots: [['square', 'Square'], ['rounded', 'Rounded'], ['soft', 'Soft squares'], ['dots', 'Dots']],
     eyes: [['square', 'Square'], ['rounded', 'Rounded'], ['circle', 'Circle'], ['leaf', 'Leaf']],
   };
