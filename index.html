@@ -32,6 +32,13 @@
   #preview canvas { width:100%; height:100%; image-rendering:pixelated; }
   #msg { font-size:14px; color:var(--err); min-height:21px; }
   .note { font-size:13px; color:var(--muted); margin:0; }
+  @media (max-width:560px) {
+    header { padding:14px 16px; font-size:18px; }
+    header a { display:block; margin:0 0 4px; }
+    main { padding:0 12px 40px; }
+    .card { padding:14px; }
+    .row:has(select) { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
