@@ -6,88 +6,140 @@
 <title>QR Code Generator</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-  :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --brand-d:#4338ca; --err:#dc2626; }
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --soft:#eef2ff; --err:#dc2626; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --brand-d:#818cf8; }
+    :root { --bg:#0f1117; --card:#181b24; --ink:#e8eaf0; --muted:#9097a5; --line:#2a2e3a; --brand:#6366f1; --soft:#23264a; }
   }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
-  header { max-width:900px; margin:0 auto; padding:18px 20px; font-weight:700; font-size:20px; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { max-width:980px; margin:0 auto; padding:12px 16px; font-weight:700; font-size:18px; }
   header a { color:var(--muted); text-decoration:none; font-weight:500; font-size:14px; margin-right:14px; }
-  main { max-width:900px; margin:0 auto; padding:0 20px 60px; display:grid; grid-template-columns:1fr 320px; gap:16px; align-items:start; }
-  @media (max-width:720px) { main { grid-template-columns:1fr; } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; display:grid; gap:14px; min-width:0; }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; }
-  button { font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 14px; background:transparent; color:var(--ink); }
-  button[aria-pressed="true"], button.primary { background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600; }
+  header img { vertical-align:-3px; margin-right:8px; }
+  main { max-width:980px; margin:0 auto; padding:0 16px 32px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:12px; align-items:start; }
+  .steps { display:grid; gap:12px; min-width:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:12px; min-width:0; }
+  h2 { font-size:15px; margin:0; display:flex; align-items:center; gap:8px; }
+  h2 span { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--brand); color:#fff; font-size:13px; }
+  .preview-card { position:sticky; top:12px; }
+  @media (max-width:760px) { main { grid-template-columns:minmax(0,1fr); } .preview-card { position:static; } }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:8px; padding:7px 12px; background:transparent; color:var(--ink); }
+  button[aria-pressed="true"] { border-color:var(--brand); background:var(--soft); font-weight:600; }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600; padding:10px; }
   button:disabled { opacity:.45; cursor:default; }
-  .fields { display:grid; gap:12px; }
-  label { display:block; font-size:13px; color:var(--muted); }
-  input, textarea, select { width:100%; margin-top:4px; padding:11px 13px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+  .fields { display:grid; gap:10px; min-width:0; }
+  label, .label { display:block; font-size:13px; color:var(--muted); min-width:0; }
+  input, textarea, select { width:100%; margin-top:4px; padding:9px 11px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; }
   textarea { resize:vertical; }
-  input[type=color] { height:46px; padding:4px; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  #preview { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:10px; overflow:hidden; color:var(--muted); text-align:center; }
-  #preview canvas { width:100%; height:100%; image-rendering:pixelated; }
-  #msg { font-size:14px; color:var(--err); }
+  input[type=color] { height:40px; padding:3px; }
+  input[type=checkbox] { width:auto; margin:0 6px 0 0; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; align-items:end; }
+  .picker { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .picker button { width:62px; height:62px; padding:5px; display:grid; place-items:center; background:#fff; }
+  .picker button[aria-pressed="true"] { background:#fff; border:2px solid var(--brand); }
+  .picker svg { max-width:100%; max-height:100%; }
+  #preview { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:8px; color:var(--muted); text-align:center; padding:6px; width:100%; max-width:340px; justify-self:center; min-width:0; min-height:0; overflow:hidden; }
+  #preview svg { width:100%; height:100%; }
+  #msg { font-size:13px; color:var(--err); }
   #msg:empty { display:none; }
-  .note { font-size:13px; color:var(--muted); margin:0; }
+  .preview-card .row { grid-template-columns:1fr 1fr; }
+  .note { font-size:12px; color:var(--muted); margin:0; }
   @media (max-width:560px) {
-    header { padding:14px 16px; font-size:18px; }
     header a { display:block; margin:0 0 4px; }
-    main { padding:0 12px 40px; }
-    .card { padding:14px; }
-    .row:has(select) { grid-template-columns:1fr; }
+    main { padding:0 10px 24px; }
+    .card { padding:12px; }
+    .picker button { width:56px; height:56px; }
   }
 </style>
 </head>
 <body>
-<header><a href="../">← All tools</a><img src="favicon.svg" alt="" width="22" height="22" style="vertical-align:-3px;margin-right:8px">QR Code Generator</header>
+<header><a href="../">← All tools</a><img src="favicon.svg" alt="" width="22" height="22">QR Code Generator</header>
 <main>
-  <section class="card">
-    <div class="tabs" id="tabs">
-      <button type="button" data-type="text" aria-pressed="true">Link / Text</button>
-      <button type="button" data-type="wifi" aria-pressed="false">Wi-Fi</button>
-      <button type="button" data-type="upi" aria-pressed="false">UPI payment</button>
-      <button type="button" data-type="phone" aria-pressed="false">Phone</button>
-    </div>
+  <div class="steps">
+    <section class="card">
+      <h2><span>1</span>Content</h2>
+      <div class="tabs" id="tabs">
+        <button type="button" data-type="text" aria-pressed="true">Link / Text</button>
+        <button type="button" data-type="wifi" aria-pressed="false">Wi-Fi</button>
+        <button type="button" data-type="upi" aria-pressed="false">UPI payment</button>
+        <button type="button" data-type="phone" aria-pressed="false">Phone</button>
+      </div>
+      <div class="fields" data-for="text">
+        <label>Link or text<textarea id="text" rows="3" placeholder="https://example.com"></textarea></label>
+      </div>
+      <div class="fields" data-for="wifi" hidden>
+        <label>Network name (SSID)<input id="ssid" autocomplete="off"></label>
+        <label>Password<input id="wpass" autocomplete="off"></label>
+        <label>Security<select id="security"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label>
+      </div>
+      <div class="fields" data-for="upi" hidden>
+        <label>UPI ID<input id="vpa" placeholder="name@bank" autocomplete="off"></label>
+        <label>Name of the person or shop<input id="payee"></label>
+        <label>Amount in ₹ (optional)<input id="amount" inputmode="decimal"></label>
+      </div>
+      <div class="fields" data-for="phone" hidden>
+        <label>Phone number<input id="phone" type="tel" placeholder="+91 98765 43210"></label>
+      </div>
+    </section>
 
-    <div class="fields" data-for="text">
-      <label>Link or text<textarea id="text" rows="4" placeholder="https://example.com"></textarea></label>
-    </div>
-    <div class="fields" data-for="wifi" hidden>
-      <label>Network name (SSID)<input id="ssid" autocomplete="off"></label>
-      <label>Password<input id="wpass" autocomplete="off"></label>
-      <label>Security<select id="security"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label>
-    </div>
-    <div class="fields" data-for="upi" hidden>
-      <label>UPI ID<input id="vpa" placeholder="name@bank" autocomplete="off"></label>
-      <label>Name of the person or shop<input id="payee"></label>
-      <label>Amount in ₹ (optional)<input id="amount" inputmode="decimal"></label>
-    </div>
-    <div class="fields" data-for="phone" hidden>
-      <label>Phone number<input id="phone" type="tel" placeholder="+91 98765 43210"></label>
-    </div>
+    <section class="card">
+      <h2><span>2</span>Design your QR</h2>
+      <div class="tabs" id="design">
+        <button type="button" data-panel="frame" aria-pressed="true">Frame</button>
+        <button type="button" data-panel="shape" aria-pressed="false">Shape &amp; colour</button>
+        <button type="button" data-panel="logo" aria-pressed="false">Logo</button>
+        <button type="button" data-panel="level" aria-pressed="false">Level</button>
+      </div>
 
-    <div class="row">
-      <label>QR colour<input id="fg" type="color" value="#000000"></label>
-      <label>Background<input id="bg" type="color" value="#ffffff"></label>
-    </div>
-    <div class="row">
-      <label>Download size<select id="size"><option value="512">Small (512 px)</option><option value="1024" selected>Medium (1024 px)</option><option value="2048">Large (2048 px)</option></select></label>
-      <label>Damage resistance<select id="level"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest</option></select></label>
-    </div>
-  </section>
+      <div class="fields" data-panel="frame">
+        <div class="picker" id="frames" aria-label="Frame style"></div>
+        <div class="row">
+          <label>Frame text<input id="caption" value="SCAN ME" maxlength="24"></label>
+          <label>Frame colour<input id="frameColor" type="color" value="#4f46e5"></label>
+        </div>
+      </div>
 
-  <aside class="card">
+      <div class="fields" data-panel="shape" hidden>
+        <div class="label">Pattern<div class="picker" id="dots"></div></div>
+        <div class="label">Corners<div class="picker" id="eyes"></div></div>
+        <div class="row">
+          <label>QR colour<input id="fg" type="color" value="#000000"></label>
+          <label>Corner colour<input id="eyeColor" type="color" value="#000000"></label>
+          <label>Background<input id="bg" type="color" value="#ffffff"></label>
+        </div>
+        <div class="row">
+          <label><input id="gradient" type="checkbox">Gradient pattern</label>
+          <label id="fg2Label" hidden>Second colour<input id="fg2" type="color" value="#4f46e5"></label>
+        </div>
+      </div>
+
+      <div class="fields" data-panel="logo" hidden>
+        <label>Logo image (stays on your device)<input id="logo" type="file" accept="image/*"></label>
+        <div class="row">
+          <label>Logo size<select id="logoSize"><option value="0.18">Small</option><option value="0.22" selected>Medium</option><option value="0.26">Large</option></select></label>
+          <button type="button" id="removeLogo" disabled>Remove logo</button>
+        </div>
+        <p class="note">With a logo, damage resistance is set to Highest so the code still scans.</p>
+      </div>
+
+      <div class="fields" data-panel="level" hidden>
+        <label>Damage resistance<select id="level"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">High (25%)</option><option value="H">Highest (30%)</option></select></label>
+        <p class="note">Higher levels survive scratches and dirt better, but make the pattern denser.</p>
+      </div>
+    </section>
+  </div>
+
+  <aside class="card preview-card">
+    <h2><span>3</span>Download</h2>
     <div id="preview">Type something to see your QR code.</div>
     <div id="msg" role="status"></div>
+    <label>Size<select id="size"><option value="512">Small (512 px)</option><option value="1024" selected>Medium (1024 px)</option><option value="2048">Large (2048 px)</option></select></label>
     <div class="row">
       <button type="button" class="primary" id="png" disabled>PNG</button>
-      <button type="button" id="svg" disabled>SVG</button>
+      <button type="button" class="primary" id="svg" disabled>SVG</button>
     </div>
-    <p class="note">Made in your browser. Nothing you type is sent anywhere. Scan it once with your phone before printing.</p>
+    <p class="note">Made in your browser. Nothing you type is sent anywhere. Scan it with your phone before printing.</p>
   </aside>
 </main>
 
@@ -96,8 +148,10 @@
 const $ = id => document.getElementById(id);
 const MARGIN = 2; // white border in modules (the QR spec suggests 4; phone cameras read 2)
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+const style = { frames: 'none', dots: 'square', eyes: 'square' };
 let type = 'text';
-let current = null;
+let logo = '';        // data URL of the chosen logo
+let current = null;   // { svg, width, height } of the code on screen
 
 // Returns the string to encode, '' when there is nothing yet, or throws a message.
 function payload() {
@@ -119,54 +173,184 @@ function payload() {
   return `upi://pay?pa=${vpa}&pn=${encodeURIComponent(name)}&cu=INR` + (amount ? `&am=${amount}` : '');
 }
 
-function draw(qr, size) {
-  const n = qr.getModuleCount(), total = n + MARGIN * 2;
-  const cell = Math.max(1, Math.floor(size / total)); // whole pixels keep edges sharp
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = cell * total;
-  const g = canvas.getContext('2d');
-  g.fillStyle = $('bg').value; g.fillRect(0, 0, canvas.width, canvas.height);
-  g.fillStyle = $('fg').value;
-  for (let r = 0; r < n; r++)
-    for (let c = 0; c < n; c++)
-      if (qr.isDark(r, c)) g.fillRect((c + MARGIN) * cell, (r + MARGIN) * cell, cell, cell);
-  return canvas;
-}
-
-function toSvg(qr) {
-  const n = qr.getModuleCount(), total = n + MARGIN * 2, size = $('size').value;
-  let d = '';
-  for (let r = 0; r < n; r++)
-    for (let c = 0; c < n; c++)
-      if (qr.isDark(r, c)) d += `M${c + MARGIN} ${r + MARGIN}h1v1h-1z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges">` +
-    `<rect width="${total}" height="${total}" fill="${$('bg').value}"/><path fill="${$('fg').value}" d="${d}"/></svg>`;
-}
-
 // Scanners expect a dark code on a clearly lighter background.
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+const contrast = (dark, light) => (luminance(light) + 0.05) / (luminance(dark) + 0.05);
+
+// Rectangle path with its own radius for each corner: top-left, top-right, bottom-right, bottom-left.
+function box(x, y, w, h, tl, tr = tl, br = tl, bl = tl) {
+  return `M${x + tl} ${y}H${x + w - tr}` + (tr ? `A${tr} ${tr} 0 0 1 ${x + w} ${y + tr}` : '') +
+    `V${y + h - br}` + (br ? `A${br} ${br} 0 0 1 ${x + w - br} ${y + h}` : '') +
+    `H${x + bl}` + (bl ? `A${bl} ${bl} 0 0 1 ${x} ${y + h - bl}` : '') +
+    `V${y + tl}` + (tl ? `A${tl} ${tl} 0 0 1 ${x + tl} ${y}` : '') + 'Z';
+}
+
+// The small squares scanners use to correct for tilt. They stay solid in every pattern style.
+function alignmentTest(n) {
+  const version = (n - 17) / 4;
+  if (version < 2) return () => false;
+  const count = Math.floor(version / 7) + 2;
+  const step = version === 32 ? 26 : Math.ceil((version * 4 + 4) / (count * 2 - 2)) * 2;
+  const at = [6];
+  for (let p = n - 7; at.length < count; p -= step) at.splice(1, 0, p);
+  const last = n - 7;
+  return (r, c) => at.some(y => at.some(x =>
+    !((x === 6 && y === 6) || (x === 6 && y === last) || (x === last && y === 6)) &&
+    Math.abs(r - y) <= 2 && Math.abs(c - x) <= 2));
+}
+
+// The pattern, without the three corner squares and the space kept for a logo.
+function modulesPath(qr, shape, hole) {
+  const n = qr.getModuleCount();
+  const inEye = (r, c) => (r < 7 && (c < 7 || c >= n - 7)) || (r >= n - 7 && c < 7);
+  const inHole = (r, c) => hole && c + 1 > hole.from && c < hole.to && r + 1 > hole.from && r < hole.to;
+  const on = (r, c) => r >= 0 && c >= 0 && r < n && c < n && qr.isDark(r, c) && !inEye(r, c) && !inHole(r, c);
+  const solid = alignmentTest(n);
+  let d = '';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (!on(r, c)) continue;
+      const x = c + MARGIN, y = r + MARGIN;
+      if ((shape === 'dots' || shape === 'soft') && solid(r, c)) d += `M${x} ${y}h1v1h-1z`;
+      else if (shape === 'dots') d += box(x, y, 1, 1, 0.5);
+      else if (shape === 'soft') d += box(x + 0.02, y + 0.02, 0.96, 0.96, 0.3);
+      else if (shape === 'rounded') {
+        // Round only the corners that have no neighbour, so touching modules join up.
+        const up = on(r - 1, c), down = on(r + 1, c), left = on(r, c - 1), right = on(r, c + 1);
+        d += box(x, y, 1, 1, !up && !left ? 0.5 : 0, !up && !right ? 0.5 : 0, !down && !right ? 0.5 : 0, !down && !left ? 0.5 : 0);
+      } else d += `M${x} ${y}h1v1h-1z`;
+    }
+  }
+  return d;
+}
+
+// Ring and centre of one corner square.
+function eyePath(x, y, shape) {
+  const [outer, inner, core] = { square: [0, 0, 0], rounded: [2, 1.2, 0.8], circle: [3.5, 2.5, 1.5], leaf: [2.5, 1.6, 1] }[shape];
+  const b = (dx, size, radius) => shape === 'leaf'
+    ? box(x + dx, y + dx, size, size, radius, 0, radius, 0)
+    : box(x + dx, y + dx, size, size, radius);
+  return b(0, 7, outer) + b(1, 5, inner) + b(2, 3, core);
+}
+
+const escapeXml = s => s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+
+// Builds the whole picture as SVG; the preview, PNG and SVG download all use it.
+function build(qr, o) {
+  const n = qr.getModuleCount(), s = n + MARGIN * 2, u = s / 33;
+  let hole = null;
+  if (o.logo) {
+    const size = Math.round(n * o.logoSize);
+    const from = (n - size) / 2;
+    hole = { from: from - 0.5, to: from + size + 0.5, at: from + MARGIN, size };
+  }
+  const fill = o.gradient ? 'url(#g)' : o.fg;
+  let code = `<rect width="${s}" height="${s}" rx="${o.frame === 'none' ? 0 : u}" fill="${o.bg}"/>` +
+    `<path fill="${fill}" d="${modulesPath(qr, o.dots, hole)}"${o.dots === 'square' ? ' shape-rendering="crispEdges"' : ''}/>`;
+  for (const [ex, ey] of [[0, 0], [n - 7, 0], [0, n - 7]])
+    code += `<path fill="${o.eyeColor}" fill-rule="evenodd" d="${eyePath(ex + MARGIN, ey + MARGIN, o.eyes)}"/>`;
+  if (hole)
+    code += `<rect x="${hole.at - 0.4}" y="${hole.at - 0.4}" width="${hole.size + 0.8}" height="${hole.size + 0.8}" rx="1" fill="${o.bg}"/>` +
+      `<image x="${hole.at}" y="${hole.at}" width="${hole.size}" height="${hole.size}" href="${o.logo}" preserveAspectRatio="xMidYMid meet"/>`;
+
+  const onFrame = contrast('#000000', o.frameColor) > 7 ? '#111111' : '#ffffff';
+  const label = (x, y, width, size, color) => {
+    if (!o.caption) return '';
+    const fit = Math.min(size, width / (o.caption.length * 0.68)); // keep long text inside the frame
+    return `<text x="${x}" y="${y}" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="700" font-size="${fit}" text-anchor="middle" dominant-baseline="central" fill="${color}">${escapeXml(o.caption)}</text>`;
+  };
+
+  const p = 1.2 * u, band = 6.5 * u;
+  let w = s, h = s, x = 0, y = 0, under = '';
+  if (o.frame === 'bottom' || o.frame === 'top') {
+    w = s + p * 2; h = s + p * 2 + band; x = p; y = o.frame === 'top' ? p + band : p;
+    under = `<rect width="${w}" height="${h}" rx="${2.5 * u}" fill="${o.frameColor}"/>` +
+      label(w / 2, o.frame === 'top' ? p + band / 2 : p + s + (band + p) / 2, s, 4 * u, onFrame);
+  } else if (o.frame === 'border') {
+    w = s + p * 2; h = s + p * 2 + band; x = p; y = p;
+    under = `<rect x="${u / 2}" y="${u / 2}" width="${w - u}" height="${h - u}" rx="${3 * u}" fill="${o.bg}" stroke="${o.frameColor}" stroke-width="${u}"/>` +
+      label(w / 2, p + s + band / 2, s, 4 * u, o.frameColor);
+  } else if (o.frame === 'bubble') {
+    w = s + p * 2; h = s + p * 2 + band + 2 * u; x = p; y = p;
+    const top = s + p * 2 + 2 * u, mid = w / 2;
+    under = `<rect x="${u / 2}" y="${u / 2}" width="${w - u}" height="${s + p * 2 - u}" rx="${3 * u}" fill="${o.bg}" stroke="${o.frameColor}" stroke-width="${u}"/>` +
+      `<path fill="${o.frameColor}" d="M${mid - 2 * u} ${top}L${mid} ${top - 1.8 * u}L${mid + 2 * u} ${top}Z${box(u, top - 0.1, w - 2 * u, band, band / 2)}"/>` +
+      label(mid, top + band / 2, s * 0.8, 3.8 * u, onFrame);
+  } else if (o.frame === 'ribbon') {
+    w = s + p * 2 + 4 * u; h = s + p * 2 + band; x = p + 2 * u; y = p;
+    const top = s + p * 2, end = top + band;
+    under = `<rect x="${2 * u}" width="${s + p * 2}" height="${s + p * 2}" rx="${2 * u}" fill="${o.frameColor}"/>` +
+      `<path fill="${o.frameColor}" d="M0 ${top + u}H${w}L${w - 2.5 * u} ${(top + u + end) / 2}L${w} ${end}H0L${2.5 * u} ${(top + u + end) / 2}Z"/>` +
+      label(w / 2, (top + u + end) / 2, s * 0.85, 3.8 * u, onFrame);
+  }
+
+  const gradient = o.gradient
+    ? `<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${s}" y2="${s}"><stop offset="0" stop-color="${o.fg}"/><stop offset="1" stop-color="${o.fg2}"/></linearGradient></defs>`
+    : '';
+  return {
+    width: w, height: h,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${gradient}${under}<g transform="translate(${x} ${y})">${code}</g></svg>`,
+  };
+}
+
+const options = () => ({
+  frame: style.frames, dots: style.dots, eyes: style.eyes,
+  fg: $('fg').value, fg2: $('fg2').value, gradient: $('gradient').checked,
+  eyeColor: $('eyeColor').value, bg: $('bg').value, frameColor: $('frameColor').value,
+  caption: $('caption').value.trim(), logo, logoSize: Number($('logoSize').value),
+});
+
+function makeQr(text) {
+  const level = logo ? 'H' : $('level').value;
+  const encode = version => { const qr = qrcode(version, level); qr.addData(text, 'Byte'); qr.make(); return qr; };
+  try {
+    const qr = encode(0);
+    // Very small codes have too little room to spare for a logo.
+    return logo && qr.getModuleCount() < 29 ? encode(3) : qr;
+  } catch { throw 'That is too long for one QR code. Shorten it or lower the damage resistance.'; }
+}
 
 function update() {
-  let msg = '', text = '';
+  let msg = '';
   current = null;
   try {
-    text = payload();
+    const text = payload();
     if (text) {
-      const qr = qrcode(0, $('level').value);
-      qr.addData(text, 'Byte');
-      try { qr.make(); } catch { throw 'That is too long for one QR code. Shorten it or lower the damage resistance.'; }
-      current = qr;
-      if ((luminance($('bg').value) + 0.05) / (luminance($('fg').value) + 0.05) < 3)
-        msg = 'These colours may not scan. Use a dark colour on a light background.';
+      const o = options();
+      current = build(makeQr(text), o);
+      const colours = [o.fg, o.eyeColor, ...(o.gradient ? [o.fg2] : [])];
+      if (colours.some(c => contrast(c, o.bg) < 3)) msg = 'These colours may not scan. Use dark colours on a light background.';
     }
   } catch (e) { msg = String(e); }
   $('msg').textContent = msg;
-  $('preview').replaceChildren(current ? draw(current, 640) : 'Type something to see your QR code.');
+  if (current) $('preview').innerHTML = current.svg;
+  else $('preview').textContent = 'Type something to see your QR code.';
   $('png').disabled = $('svg').disabled = !current;
+  $('level').disabled = !!logo;
+  $('fg2Label').hidden = !$('gradient').checked;
+}
+
+// SVG text with a pixel size, ready to save or to draw on a canvas.
+function sizedSvg(picture, width) {
+  return picture.svg.replace('<svg ', `<svg width="${width}" height="${Math.round(width * picture.height / picture.width)}" `);
+}
+
+function toCanvas(picture, width) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = Math.round(width * picture.height / picture.width);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas);
+    };
+    img.onerror = reject;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sizedSvg(picture, width));
+  });
 }
 
 function download(blob, name) {
@@ -176,18 +360,74 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-$('png').onclick = () => draw(current, Number($('size').value)).toBlob(b => download(b, 'qr-code.png'));
-$('svg').onclick = () => download(new Blob([toSvg(current)], { type: 'image/svg+xml' }), 'qr-code.svg');
+$('png').onclick = async () => (await toCanvas(current, Number($('size').value))).toBlob(b => download(b, 'qr-code.png'));
+$('svg').onclick = () => download(new Blob([sizedSvg(current, Number($('size').value))], { type: 'image/svg+xml' }), 'qr-code.svg');
 
+// Picture buttons for frame, pattern and corner styles, drawn by the same code as the real thing.
+function fillPickers() {
+  const sample = qrcode(1, 'L'); sample.addData('QR'); sample.make();
+  const base = { frame: 'none', dots: 'square', eyes: 'square', fg: '#222222', eyeColor: '#222222', bg: '#ffffff', frameColor: '#4f46e5', caption: 'SCAN', logo: '' };
+  const lists = {
+    frames: [['none', 'No frame'], ['bottom', 'Text below'], ['top', 'Text above'], ['border', 'Border'], ['bubble', 'Bubble'], ['ribbon', 'Ribbon']],
+    dots: [['square', 'Square'], ['rounded', 'Rounded'], ['soft', 'Soft squares'], ['dots', 'Dots']],
+    eyes: [['square', 'Square'], ['rounded', 'Rounded'], ['circle', 'Circle'], ['leaf', 'Leaf']],
+  };
+  const key = { frames: 'frame', dots: 'dots', eyes: 'eyes' };
+  for (const [id, list] of Object.entries(lists)) {
+    for (const [value, name] of list) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.title = name; button.setAttribute('aria-label', name);
+      button.setAttribute('aria-pressed', style[id] === value);
+      button.innerHTML = build(sample, { ...base, [key[id]]: value }).svg;
+      button.onclick = () => {
+        style[id] = value;
+        for (const b of $(id).children) b.setAttribute('aria-pressed', b === button);
+        update();
+      };
+      $(id).append(button);
+    }
+  }
+}
+
+// Shrinks the chosen image so the downloaded SVG stays small.
+$('logo').onchange = () => {
+  const file = $('logo').files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 400 / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * scale) || 400; canvas.height = Math.round(img.height * scale) || 400;
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    logo = canvas.toDataURL('image/png');
+    $('removeLogo').disabled = false;
+    update();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); $('msg').textContent = 'That file could not be read as an image.'; };
+  img.src = url;
+};
+$('removeLogo').onclick = () => { logo = ''; $('logo').value = ''; $('removeLogo').disabled = true; update(); };
+
+function select(tabs, button) {
+  for (const b of tabs.children) b.setAttribute('aria-pressed', b === button);
+}
 $('tabs').onclick = e => {
   const button = e.target.closest('button');
   if (!button) return;
   type = button.dataset.type;
-  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b === button);
-  for (const f of document.querySelectorAll('.fields')) f.hidden = f.dataset.for !== type;
+  select($('tabs'), button);
+  for (const f of document.querySelectorAll('.fields[data-for]')) f.hidden = f.dataset.for !== type;
   update();
 };
+$('design').onclick = e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  select($('design'), button);
+  for (const f of document.querySelectorAll('.fields[data-panel]')) f.hidden = f.dataset.panel !== button.dataset.panel;
+};
 document.querySelector('main').addEventListener('input', update);
+fillPickers();
 update();
 </script>
 </body>
