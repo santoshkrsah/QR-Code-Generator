@@ -362,6 +362,16 @@ const ART = {
       `<path d="M2 55L22.500 39.500 43 55" fill="none" stroke="${c}" stroke-width="1.2"/>`,
     text: [22.5, 50.5, 24, 5, c],
   }),
+  shop: (c, bg, on) => {
+    const awning = [0, 1, 2, 3, 4, 5].map(i =>
+      `<path d="M${1.5 + i * 7} 1h7v7a3.500 3 0 0 1-7 0Z" fill="${i % 2 ? bg : c}" stroke="${c}" stroke-width=".7"/>`).join('');
+    return {
+      w: 45, h: 60, x: 6, y: 13,
+      art: `<rect x="3.500" y="6" width="38" height="52" fill="${c}"/><rect y="57" width="45" height="3" rx="1.500" fill="${c}"/>`,
+      front: awning,
+      text: [22.5, 51.7, 32, 5.8, on],
+    };
+  },
 };
 
 // Builds the whole picture as SVG; the preview, PNG and SVG download all use it.
@@ -509,7 +519,7 @@ function fillPickers() {
   const lists = {
     frames: [['none', 'No frame'], ['bottom', 'Text below'], ['top', 'Text above'], ['border', 'Border'], ['bubble', 'Bubble'], ['ribbon', 'Ribbon'],
       ['envelope', 'Envelope'], ['cup', 'Tea cup'], ['mug', 'Mug'], ['scooter', 'Delivery scooter'], ['bag', 'Shopping bag'], ['gift', 'Gift box'], ['phone', 'Phone'], ['clipboard', 'Clipboard'],
-      ['tap', 'Tap here'], ['notepad', 'Notepad'], ['arrow', 'Arrow'], ['script', 'Handwriting'], ['receipt', 'Receipt'], ['bow', 'Bow'], ['juice', 'Juice glass'], ['badge', 'Ribbon badge'], ['letter', 'Letter']],
+      ['tap', 'Tap here'], ['notepad', 'Notepad'], ['arrow', 'Arrow'], ['script', 'Handwriting'], ['receipt', 'Receipt'], ['bow', 'Bow'], ['juice', 'Juice glass'], ['badge', 'Ribbon badge'], ['letter', 'Letter'], ['shop', 'Dukaan']],
     dots: [['square', 'Square'], ['rounded', 'Rounded'], ['soft', 'Soft squares'], ['dots', 'Dots']],
     eyes: [['square', 'Square'], ['rounded', 'Rounded'], ['circle', 'Circle'], ['leaf', 'Leaf']],
   };
