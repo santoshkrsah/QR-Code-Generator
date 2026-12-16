@@ -18,5 +18,5 @@ The page on a computer.
 ## Credits
 
 `qrcode.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)
-1.4.4 by Kazuhiko Arase, MIT license. "QR Code" is a registered trademark of
+1.4.4 by Kazuhiko Arase, MIT license (`LICENSE-qrcode.txt`). "QR Code" is a registered trademark of
 DENSO WAVE INCORPORATED.
