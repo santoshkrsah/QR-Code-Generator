@@ -1,9 +1,10 @@
 # QR Code Generator
 
-**Live (test site):** <https://tools.infy.click/QR-Code-Generator/>
+**Live (test site):** <https://tools.infy.click/QR-Code-Generator/> · [How to use it](https://tools.infy.click/help.html#QR-Code-Generator)
 
-A tool for tools.infy.click. Runs fully in the browser: nothing you type is sent
-to a server. Upload this folder to `htdocs/QR-Code-Generator/`.
+Makes QR codes for links, Wi-Fi, UPI payments and phone numbers. Runs fully in the
+browser: nothing you type is sent to a server. Part of [Jugaad Box](https://github.com/santoshkrsah/Jugaad-Box).
+Upload this folder to `htdocs/QR-Code-Generator/`.
 
 ## Screenshots
 
