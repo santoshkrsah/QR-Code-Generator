@@ -1,5 +1,7 @@
 # QR Code Generator
 
+**Live (test site):** <https://tools.infy.click/QR-Code-Generator/>
+
 A tool for tools.infy.click. Runs fully in the browser: nothing you type is sent
 to a server. Upload this folder to `htdocs/QR-Code-Generator/`.
 
